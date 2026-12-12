@@ -165,6 +165,20 @@ prueba("la primera vez importa los recuerdos viejos, y el nombre como identidad"
   verdadero(lista[0].id !== lista[1].id, "los recuerdos importados repiten id");
 });
 
+prueba("la primera vez también aprende de lo que ya le contaste en la conversación", () => {
+  const R = reglasDe("memoria");
+  const historial = [
+    { role: "user", content: "Hola" },
+    { role: "assistant", content: "¡Hola! ¿En qué estás trabajando?" },
+    { role: "user", content: "Estoy desarrollando B34N, un agente de ciencia" },
+    { role: "assistant", content: "Yo estoy creando un poema" },
+    { role: "user", content: "Me gusta programar de noche" },
+    { role: "user", content: "Recuerda que mi contraseña es hola1234" },
+  ];
+  const lista = R.migrar(null, ["El nombre de mi humano es Fede."], 1000, historial);
+  igual(lista.map((r) => r.contenido).join(" | "), "Nombre: Fede | Proyecto: B34N, un agente de ciencia | Le gusta: programar de noche");
+});
+
 prueba("al recargar no vuelve a importar ni duplica lo que ya sabe", () => {
   const R = reglasDe("memoria");
   // Primera carga: ya hay memoria nueva y su copia en el formato viejo.
@@ -172,8 +186,9 @@ prueba("al recargar no vuelve a importar ni duplica lo que ya sabe", () => {
   lista = R.guardar(lista, R.desdeNombre("Fede", 1000), 1000);
   const copiaVieja = R.paraConversar(lista);
   // Dos recargas seguidas.
-  const segunda = R.migrar(lista, copiaVieja, 2000);
-  const tercera = R.migrar(segunda, R.paraConversar(segunda), 3000);
+  const historial = [{ role: "user", content: "Me encanta el té" }];
+  const segunda = R.migrar(lista, copiaVieja, 2000, historial);
+  const tercera = R.migrar(segunda, R.paraConversar(segunda), 3000, historial);
   igual(tercera.length, 2);
   igual(tercera.map((r) => r.id).join(","), lista.map((r) => r.id).join(","));
 });

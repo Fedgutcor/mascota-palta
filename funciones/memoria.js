@@ -204,24 +204,32 @@ Mascota.agregarFuncion({
       return [...identidad, ...resto].map((x) => x.contenido);
     },
 
-    // La primera vez, trae los recuerdos que guardaba conversar.js (textos sueltos).
+    // La primera vez, trae los recuerdos que guardaba conversar.js (textos sueltos) y
+    // aprende de lo que ya le habías contado en la conversación guardada.
     // Si ya hay memoria, no importa nada: así recargar no duplica.
-    migrar(guardada, viejos, ahora = Date.now()) {
+    migrar(guardada, viejos, ahora = Date.now(), historial = []) {
       if (Array.isArray(guardada)) return this.normalizar(guardada);
-      const lista = [];
-      (Array.isArray(viejos) ? viejos : []).forEach((texto, i) => {
-        if (typeof texto !== "string") return;
+      let lista = [];
+      let t = ahora;
+      for (const texto of Array.isArray(viejos) ? viejos : []) {
+        if (typeof texto !== "string") continue;
         const nombre = /^el nombre de mi humano es\s+(.+)$/iu.exec(texto.trim());
-        const r = nombre ? this.desdeNombre(nombre[1], ahora + i) : this.recuerdo(this.limpiar(texto), "nota", "anterior", ahora + i);
-        if (r) lista.push(r);
-      });
-      return this.normalizar(lista);
+        const r = nombre ? this.desdeNombre(nombre[1], t) : this.recuerdo(this.limpiar(texto), "nota", "anterior", t);
+        if (r) lista = this.guardar(lista, r, t);
+        t += 1;
+      }
+      for (const m of Array.isArray(historial) ? historial : []) {
+        if (!m || m.role !== "user" || typeof m.content !== "string") continue;
+        for (const r of this.extraerTodos(m.content, t)) lista = this.guardar(lista, r, t);
+        t += 1;
+      }
+      return lista;
     },
   },
 
   iniciar(M, reglas) {
     const TIPOS = { identidad: "Tu nombre", proyecto: "Proyecto", preferencia: "Gustos", compromiso: "Pendiente", nota: "Nota" };
-    let recuerdos = reglas.migrar(M.leer("memoria", null), M.leer("recuerdos", []), Date.now());
+    let recuerdos = reglas.migrar(M.leer("memoria", null), M.leer("recuerdos", []), Date.now(), M.leer("conversacion", []));
 
     const estilo = document.createElement("style");
     estilo.textContent = `
@@ -246,7 +254,7 @@ Mascota.agregarFuncion({
 
     const ayuda = crear("p", {
       className: "nota",
-      textContent: `${M.nombre} aprende de lo que le cuentas al conversar: tu nombre, tus proyectos, lo que te gusta y lo que tienes que hacer. Todo queda sólo en este navegador; nunca guarda claves ni contraseñas.`,
+      textContent: `${M.nombre} aprende de lo que le cuentas al conversar: tu nombre, tus proyectos, lo que te gusta y lo que tienes que hacer. Todo queda sólo en este navegador. La memoria nunca guarda claves ni contraseñas (la conversación sí, hasta que pulses «Borrar conversación»).`,
     });
     const busqueda = crear("input", { type: "search", placeholder: "Buscar en sus recuerdos…", maxLength: 100 });
     busqueda.setAttribute("aria-label", "Buscar recuerdos");
