@@ -5,8 +5,9 @@
 > más: **🧠 Memoria** (`funciones/memoria.js`). La mascota aprende de lo que le cuentas al
 > conversar (tu nombre, tus proyectos, tus gustos, tus pendientes y lo que le pidas con
 > «recuerda que…») y lo usa en la conversación. En su panel ves, corriges y borras lo que
-> recuerda. No usa otra API ni gasta llamadas extra a Groq, y nunca guarda claves ni
-> contraseñas. Sus reglas tienen pruebas en `pruebas/memoria.prueba.js`.
+> recuerda. No usa otra API ni gasta llamadas extra a Groq, y la memoria nunca guarda
+> claves ni contraseñas (la conversación sí queda guardada hasta que pulses «Borrar
+> conversación»). Sus reglas tienen pruebas en `pruebas/memoria.prueba.js`.
 >
 > Pruébala: https://fedgutcor.github.io/mascota-palta/ · Para hacer la tuya, empieza por
 > la plantilla, no por este repositorio.
@@ -53,7 +54,7 @@ taller: los puntos de rescate se pueden hacer copiando la carpeta.
 | **Pomodoro** | 25 minutos con cuenta en el título de la pestaña; sobrevive a recargar |
 | **Flotar** | ventanita encima de todo (Chrome, Edge y Firefox recientes) |
 | **Conversar** | habla contigo con su personalidad, usando la IA gratis de Groq y tu propia clave (Groq pide 18 años o más) |
-| **Memoria** | aprende de lo que le cuentas (tu nombre, tus proyectos, tus gustos, tus pendientes y lo que le pidas con «recuerda que…») y lo usa al conversar; en 🧠 Memoria ves, corriges y borras lo que recuerda. Todo queda en este navegador y nunca guarda claves ni contraseñas |
+| **Memoria** | aprende de lo que le cuentas (tu nombre, tus proyectos, tus gustos, tus pendientes y lo que le pidas con «recuerda que…») y lo usa al conversar; en 🧠 Memoria ves, corriges y borras lo que recuerda. Todo queda en este navegador y la memoria nunca guarda claves ni contraseñas |
 | **Control** | silencio, cuánto habla sola, posición recordada, teclado, menos movimiento si tu sistema lo pide |
 
 Las funciones nuevas se agregan como archivos en `funciones/`. Ideas con su receta en
