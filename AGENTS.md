@@ -17,6 +17,7 @@ mascota/mascota.js      dibujo, arrastre, burbuja, sueño y la API window.Mascot
 mascota/mascota.css     aspecto y animaciones
 funciones/*.js          una función por archivo (pomodoro.js es el ejemplo)
 funciones/conversar.js  el chat con la IA de Groq (la única que usa una clave)
+funciones/memoria.js    lo que la mascota recuerda de la persona (pruebas/memoria.prueba.js)
 montar.html             recorta la hoja de stickers y monta el personaje
 mascota/montaje.js      lógica pura del recorte y del montaje (tests/montaje.test.js)
 diagnostico.html        revisa el personaje y lo que puede el navegador
@@ -57,7 +58,12 @@ taller/soluciones/      respuestas de referencia del taller (mira la regla 11)
    | escuchar o avisar eventos | `M.en("evento", fn)`, `M.emitir("evento", dato)` |
 
    Eventos que ya existen: `dice` (texto), `toque`, `duerme`, `despierta`,
-   `pomodoro:inicio`, `pomodoro:fin` (`{ minutos }`).
+   `pomodoro:inicio`, `pomodoro:fin` (`{ minutos }`), `conversacion:mensaje`
+   (`{ texto, nombre }`: cada mensaje que la persona manda en Conversar; `nombre` viene
+   si se presentó, si no es `null`).
+   La memoria guarda sus recuerdos en `M.leer("memoria")`; la lista que viaja a Groq está
+   en `M.leer("recuerdos")`. Para enseñarle algo nuevo, agrégalo a sus `reglas` en
+   `funciones/memoria.js`, no a otra lista aparte.
 6. **Lo que escribe la persona se muestra con `textContent`, nunca con `innerHTML`.**
 7. **Sin claves ni secretos en el código.** Esta página se puede publicar. La clave de
    Groq no va en ningún archivo: la escribe la persona en el panel de conversar.

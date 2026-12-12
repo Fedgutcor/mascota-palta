@@ -42,7 +42,7 @@ taller: los puntos de rescate se pueden hacer copiando la carpeta.
 | **Pomodoro** | 25 minutos con cuenta en el título de la pestaña; sobrevive a recargar |
 | **Flotar** | ventanita encima de todo (Chrome, Edge y Firefox recientes) |
 | **Conversar** | habla contigo con su personalidad, usando la IA gratis de Groq y tu propia clave (Groq pide 18 años o más) |
-| **Memoria** | conserva hasta 100 mensajes recientes y hasta 30 recuerdos que tú guardes, en este navegador |
+| **Memoria** | aprende de lo que le cuentas (tu nombre, tus proyectos, tus gustos, tus pendientes y lo que le pidas con «recuerda que…») y lo usa al conversar; en 🧠 Memoria ves, corriges y borras lo que recuerda. Todo queda en este navegador y nunca guarda claves ni contraseñas |
 | **Control** | silencio, cuánto habla sola, posición recordada, teclado, menos movimiento si tu sistema lo pide |
 
 Las funciones nuevas se agregan como archivos en `funciones/`. Ideas con su receta en

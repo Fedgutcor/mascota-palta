@@ -17,6 +17,7 @@ Qué cara pone en cada momento: feliz, arrastrada, concentrada, dormida.
 | Función | Qué hace | Cómo compruebo que funciona |
 |---|---|---|
 | Pomodoro | 25 minutos de concentración, con la cuenta en el título de la pestaña | `index.html?minutos=0.2`, pulso 🍅 y a los 12 segundos me avisa |
+| Memoria | Aprende de lo que le cuento (mi nombre, mis proyectos, mis gustos, mis pendientes) y lo usa al conversar; puedo corregir y borrar lo que recuerda | Le escribo «Estoy desarrollando mi mascota», recargo la página, abro 🧠 Memoria y sigue ahí |
 | | | |
 
 ## Sus pruebas
