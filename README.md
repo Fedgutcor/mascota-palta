@@ -1,4 +1,15 @@
-# Tu mascota con IA
+# Palta · ejemplo de «Tu mascota con IA»
+
+> **Este repositorio es un ejemplo.** Es la plantilla
+> [tu-mascota-con-ia](https://github.com/Fedgutcor/tu-mascota-con-ia) con una función
+> más: **🧠 Memoria** (`funciones/memoria.js`). La mascota aprende de lo que le cuentas al
+> conversar (tu nombre, tus proyectos, tus gustos, tus pendientes y lo que le pidas con
+> «recuerda que…») y lo usa en la conversación. En su panel ves, corriges y borras lo que
+> recuerda. No usa otra API ni gasta llamadas extra a Groq, y nunca guarda claves ni
+> contraseñas. Sus reglas tienen pruebas en `pruebas/memoria.prueba.js`.
+>
+> Pruébala: https://fedgutcor.github.io/mascota-palta/ · Para hacer la tuya, empieza por
+> la plantilla, no por este repositorio.
 
 Una mascota que vive en tu navegador y te acompaña mientras trabajas: te saluda, se
 duerme cuando no estás, te cuida 25 minutos de concentración, puede flotar encima de tus
